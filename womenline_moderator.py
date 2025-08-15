@@ -25,7 +25,7 @@ class ModerationResponse(BaseModel):
 def moderate_message(message: str):
     # Step 1: Run through OpenAI Moderation model
     mod_result = openai.Moderation.create(
-        model="omni-moderation-latest",  # safer + newer
+        model="text-moderation-latest",  # safer + newer
         input=message
     )
     flagged = mod_result["results"][0]["flagged"]
